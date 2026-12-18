@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notes-to-flashcard"
+version = "0.1.2"
+description = "Turn study notes into Q&A flashcards using Gemini"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "google-genai",
+  "pydantic",
+]
+
+[project.scripts]
+notes-to-flashcard = "notes_to_flashcard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notes_to_flashcard"]
